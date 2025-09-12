@@ -59,11 +59,11 @@
             this.BtnLimpia = new System.Windows.Forms.PictureBox();
             this.BtnVerDatos = new System.Windows.Forms.PictureBox();
             this.BtnCargaArchivo = new System.Windows.Forms.PictureBox();
-            this.BtnGastos1 = new System.Windows.Forms.Button();
+            this.BtnForm1 = new System.Windows.Forms.Button();
             this.BtnForm2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
+            this.BtnForm3 = new System.Windows.Forms.Button();
+            this.BtnForm4 = new System.Windows.Forms.Button();
+            this.BtnForm5 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.BtnGuardar)).BeginInit();
@@ -414,18 +414,18 @@
             this.BtnCargaArchivo.TabStop = false;
             this.BtnCargaArchivo.Click += new System.EventHandler(this.BtnCargaArchivo_Click);
             // 
-            // BtnGastos1
+            // BtnForm1
             // 
-            this.BtnGastos1.BackColor = System.Drawing.Color.Transparent;
-            this.BtnGastos1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.BtnGastos1.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnGastos1.ForeColor = System.Drawing.Color.White;
-            this.BtnGastos1.Location = new System.Drawing.Point(552, 8);
-            this.BtnGastos1.Name = "BtnGastos1";
-            this.BtnGastos1.Size = new System.Drawing.Size(75, 30);
-            this.BtnGastos1.TabIndex = 30;
-            this.BtnGastos1.Text = "Gastos";
-            this.BtnGastos1.UseVisualStyleBackColor = false;
+            this.BtnForm1.BackColor = System.Drawing.Color.Transparent;
+            this.BtnForm1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnForm1.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnForm1.ForeColor = System.Drawing.Color.White;
+            this.BtnForm1.Location = new System.Drawing.Point(552, 8);
+            this.BtnForm1.Name = "BtnForm1";
+            this.BtnForm1.Size = new System.Drawing.Size(75, 30);
+            this.BtnForm1.TabIndex = 30;
+            this.BtnForm1.Text = "Gastos";
+            this.BtnForm1.UseVisualStyleBackColor = false;
             // 
             // BtnForm2
             // 
@@ -440,52 +440,52 @@
             this.BtnForm2.UseVisualStyleBackColor = true;
             this.BtnForm2.Click += new System.EventHandler(this.BtnForm2_Click);
             // 
-            // button3
+            // BtnForm3
             // 
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button3.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.Location = new System.Drawing.Point(869, 8);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(120, 30);
-            this.button3.TabIndex = 32;
-            this.button3.Text = "Caja Alipao";
-            this.button3.UseVisualStyleBackColor = true;
+            this.BtnForm3.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnForm3.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnForm3.ForeColor = System.Drawing.Color.White;
+            this.BtnForm3.Location = new System.Drawing.Point(869, 8);
+            this.BtnForm3.Name = "BtnForm3";
+            this.BtnForm3.Size = new System.Drawing.Size(120, 30);
+            this.BtnForm3.TabIndex = 32;
+            this.BtnForm3.Text = "Caja Alipao";
+            this.BtnForm3.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // BtnForm4
             // 
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button4.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(995, 8);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(75, 30);
-            this.button4.TabIndex = 33;
-            this.button4.Text = "Ventas";
-            this.button4.UseVisualStyleBackColor = true;
+            this.BtnForm4.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnForm4.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnForm4.ForeColor = System.Drawing.Color.White;
+            this.BtnForm4.Location = new System.Drawing.Point(995, 8);
+            this.BtnForm4.Name = "BtnForm4";
+            this.BtnForm4.Size = new System.Drawing.Size(75, 30);
+            this.BtnForm4.TabIndex = 33;
+            this.BtnForm4.Text = "Ventas";
+            this.BtnForm4.UseVisualStyleBackColor = true;
             // 
-            // button5
+            // BtnForm5
             // 
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button5.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button5.ForeColor = System.Drawing.Color.White;
-            this.button5.Location = new System.Drawing.Point(1076, 8);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(80, 30);
-            this.button5.TabIndex = 34;
-            this.button5.Text = "General";
-            this.button5.UseVisualStyleBackColor = true;
+            this.BtnForm5.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnForm5.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnForm5.ForeColor = System.Drawing.Color.White;
+            this.BtnForm5.Location = new System.Drawing.Point(1076, 8);
+            this.BtnForm5.Name = "BtnForm5";
+            this.BtnForm5.Size = new System.Drawing.Size(80, 30);
+            this.BtnForm5.TabIndex = 34;
+            this.BtnForm5.Text = "General";
+            this.BtnForm5.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1182, 653);
-            this.Controls.Add(this.button5);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
+            this.Controls.Add(this.BtnForm5);
+            this.Controls.Add(this.BtnForm4);
+            this.Controls.Add(this.BtnForm3);
             this.Controls.Add(this.BtnForm2);
-            this.Controls.Add(this.BtnGastos1);
+            this.Controls.Add(this.BtnForm1);
             this.Controls.Add(this.BtnCargaArchivo);
             this.Controls.Add(this.BtnVerDatos);
             this.Controls.Add(this.BtnLimpia);
@@ -518,6 +518,8 @@
             this.Controls.Add(this.LFecha);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "ALPX";
@@ -566,11 +568,11 @@
         private System.Windows.Forms.PictureBox BtnLimpia;
         private System.Windows.Forms.PictureBox BtnVerDatos;
         private System.Windows.Forms.PictureBox BtnCargaArchivo;
-        private System.Windows.Forms.Button BtnGastos1;
+        private System.Windows.Forms.Button BtnForm1;
         private System.Windows.Forms.Button BtnForm2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.Button BtnForm3;
+        private System.Windows.Forms.Button BtnForm4;
+        private System.Windows.Forms.Button BtnForm5;
     }
 }
 

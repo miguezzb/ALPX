@@ -59,10 +59,32 @@
     <Compile Include="Form2.Designer.cs">
       <DependentUpon>Form2.cs</DependentUpon>
     </Compile>
+    <Compile Include="INavigable.cs" />
+    <Compile Include="PageForm1.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PageForm1.Designer.cs">
+      <DependentUpon>PageForm1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PageSettings.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PageSettings.Designer.cs">
+      <DependentUpon>PageSettings.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form2.resx">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PageForm1.resx">
+      <DependentUpon>PageForm1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PageSettings.resx">
+      <DependentUpon>PageSettings.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -117,6 +139,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\1.png" />
+    <Content Include="Resources\2.png" />
     <Content Include="Resources\clean.png" />
     <Content Include="Resources\file-upload.png" />
     <Content Include="Resources\line.png" />

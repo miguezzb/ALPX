@@ -555,7 +555,7 @@ namespace ALPX
         }
         #endregion
 
-        #region [ BTN SIGUIENTE ]
+        #region [ BTN'S NAVEGACIÓN ]
         private void BtnForm2_Click(object sender, EventArgs e)
         {
             Form2 form2 = new Form2();
@@ -568,19 +568,18 @@ namespace ALPX
         }
         #endregion
 
-
         #region / ANIMACIONES /
         private void Form1_Activated(object sender, EventArgs e)
         {
             // Cuando el Form1 está activo
-            BtnGastos1.BackColor = ColorTranslator.FromHtml("#9389d2"); // Elige el color que quieras
-            BtnGastos1.Enabled = false;
+            BtnForm1.BackColor = ColorTranslator.FromHtml("#9389d2"); // Elige el color que quieras
+            BtnForm1.Enabled = false;
         }
         private void Form1_Deactivate(object sender, EventArgs e)
         {
             // Cuando Form1 pierde el foco (por ejemplo, otro formulario o ventana externa)
-            BtnGastos1.BackColor = Color.Transparent;  // Color por defecto o el que prefieras
-            BtnGastos1.Enabled = true;
+            BtnForm1.BackColor = Color.Transparent;  // Color por defecto o el que prefieras
+            BtnForm1.Enabled = true;
         }
 
         private void BtnMasEmisor_MouseEnter(object sender, EventArgs e)
