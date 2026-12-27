@@ -14,6 +14,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static ALPX.ExcelManager;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using Excel = Microsoft.Office.Interop.Excel;
 
 namespace ALPX
@@ -89,6 +90,9 @@ namespace ALPX
 
             // Inicializar Excel
             ExcelManager.InitializeExcelObjects();
+
+            // ToolTips
+            toolTip1.SetToolTip(BtnGuardar, "Guarda el registro actual en Excel.");
         }
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
