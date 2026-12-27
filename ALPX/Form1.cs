@@ -28,15 +28,24 @@ namespace ALPX
         public static int columna = 1;
         private bool hayCambios = false;
 
-        private static readonly string FilePathCmbEmisor = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "docs", "CmbEmisor.txt");
-        private static readonly string FilePathCmbGasto = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "docs", "CmbGasto.txt");
-        private static readonly string FilePathCmbConce = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "docs", "CmbConce.txt");
-        private static readonly string FilePathCmbRancho = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "docs", "CmbRancho.txt");
+        private static readonly string DocsDirectory =
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "docs");
+
+        private static readonly string FilePathCmbEmisor =
+            Path.Combine(DocsDirectory, "CmbEmisor.txt");
+
+        private static readonly string FilePathCmbGasto =
+            Path.Combine(DocsDirectory, "CmbGasto.txt");
+
+        private static readonly string FilePathCmbConce =
+            Path.Combine(DocsDirectory, "CmbConce.txt");
+
+        private static readonly string FilePathCmbRancho =
+            Path.Combine(DocsDirectory, "CmbRancho.txt");
 
         public Form1()
         {
             InitializeComponent();
-            InitializeExcelObjects();
             CmbEmisorLoadItems();
             CmbGastoLoadItems();
             CmbConceLoadItems();
@@ -50,54 +59,69 @@ namespace ALPX
             Color bg_color = ColorTranslator.FromHtml("#050505");
             this.BackColor = bg_color;
 
-            this.Opacity = 0.85;
+            this.Opacity = 0.95;
 
-            /* Autocompletado de los ComboBoxes */
+            // Crear directorio si no existe
+            Directory.CreateDirectory(DocsDirectory);
+
+            // Autocompletado de los ComboBoxes
             CmbEmisor.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             CmbEmisor.AutoCompleteSource = AutoCompleteSource.ListItems;
             CmbEmisor.DropDownStyle = ComboBoxStyle.DropDown;
+
             CmbRancho.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             CmbRancho.AutoCompleteSource = AutoCompleteSource.ListItems;
             CmbRancho.DropDownStyle = ComboBoxStyle.DropDown;
+
             CmbGasto.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             CmbGasto.AutoCompleteSource = AutoCompleteSource.ListItems;
             CmbGasto.DropDownStyle = ComboBoxStyle.DropDown;
+
             CmbConce.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             CmbConce.AutoCompleteSource = AutoCompleteSource.ListItems;
             CmbConce.DropDownStyle = ComboBoxStyle.DropDown;
+
+            // Cargar elementos desde los TXT
+            CmbEmisorLoadItems();
+            CmbRanchoLoadItems();
+            CmbGastoLoadItems();
+            CmbConceLoadItems();
+
+            // Inicializar Excel
+            ExcelManager.InitializeExcelObjects();
         }
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (hayCambios) // Solo pregunta si hubo cambios
+            if (hayCambios)
             {
-                DialogResult result = MessageBox.Show("Hay cambios no guardados. ¿Deseas guardar antes de salir?", "Guardar cambios", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                DialogResult result = MessageBox.Show(
+                    "Hay cambios no guardados. ¿Deseas guardar antes de salir?",
+                    "Guardar cambios",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Warning
+                );
+
+                if (result == DialogResult.Cancel)
+                {
+                    e.Cancel = true;
+                    return;
+                }
+
                 if (result == DialogResult.Yes)
                 {
-                    GuardarExcel(); // Guarda si el usuario lo decide
-                }
-                else if (result == DialogResult.Cancel || result == DialogResult.No)
-                {
-                    CerrarExcel(); // Llamar al método para cerrar Excel cuando se cierra el formulario
-                    System.Windows.Forms.Application.Exit(); // Termina la ejecución del programa
+                    bool guardado = ExcelManager.GuardarExcel();
+
+                    if (!guardado)
+                    {
+                        e.Cancel = true;
+                        return;
+                    }
                 }
             }
-            else
-            {
-                CerrarExcel(); // Llamar al método para cerrar Excel cuando se cierra el formulario
-                System.Windows.Forms.Application.Exit(); // Termina la ejecución del programa
-            }
-        }
 
-
-        #region [ EXCELOBJECTS ]
-        private void InitializeExcelObjects()
-        {
-            // Aquí las instancias se obtienen desde la clase ExcelManager
-            var excelApp = ExcelManager.ExcelApp;
-            var workbook = ExcelManager.Workbook;
-            var worksheet = ExcelManager.Worksheet;
+            // Cerrar y liberar Excel
+            ExcelManager.ReleaseExcelObjects();
         }
-        #endregion
 
         #region [ COMBOBOX ]
         private void CmbEmisorLoadItems()
@@ -108,6 +132,7 @@ namespace ALPX
                 CmbEmisor.Items.AddRange(items);
             }
         }
+
         private void CmbGastoLoadItems()
         {
             if (File.Exists(FilePathCmbGasto))
@@ -116,6 +141,7 @@ namespace ALPX
                 CmbGasto.Items.AddRange(items);
             }
         }
+
         private void CmbConceLoadItems()
         {
             if (File.Exists(FilePathCmbConce))
@@ -124,6 +150,7 @@ namespace ALPX
                 CmbConce.Items.AddRange(items);
             }
         }
+
         private void CmbRanchoLoadItems()
         {
             if (File.Exists(FilePathCmbRancho))
@@ -186,7 +213,7 @@ namespace ALPX
         private void SaveItemsCmbRancho()
         {
             var items = CmbRancho.Items.Cast<string>().ToArray();
-            File.WriteAllLines(FilePathCmbEmisor, items);
+            File.WriteAllLines(FilePathCmbRancho, items);
         }
         private void BtnMenEmisor_Click(object sender, EventArgs e)
         {
@@ -229,140 +256,7 @@ namespace ALPX
         }
         #endregion
 
-        #region [ GUARDAR/CERRAR EXCEL ] 
-        private void GuardarExcel()
-        {
-            try
-            {
-                // Solo intenta guardar si hubo cambios
-                if (hayCambios && excelApp != null && workbook != null)
-                {
-                    string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-                    string fileName = "programaALPX.xlsx";
-                    string filePath = System.IO.Path.Combine(desktopPath, fileName);
-
-                    // Guarda el archivo en el escritorio
-                    BtnGuardar_Click(this, EventArgs.Empty);
-                    workbook.SaveAs(filePath);
-
-                    // Cierra el libro de trabajo y libera recursos
-                    workbook.Close(true);
-                    Marshal.ReleaseComObject(workbook);
-                    workbook = null;
-
-                    excelApp.Quit();
-                    Marshal.ReleaseComObject(excelApp);
-                    excelApp = null;
-
-                    MessageBox.Show("Archivo guardado con éxito.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
-                if (worksheet != null)
-                {
-                    Marshal.ReleaseComObject(worksheet);
-                    worksheet = null;
-                }
-            }
-            catch (COMException ex)
-            {
-                MessageBox.Show($"Error liberando recursos de Excel: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                // Recolección de basura para liberar objetos COM de Excel
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-
-                // Verifica si aún existe la instancia de Excel y cierra solo esa instancia
-                if (excelApp != null)
-                {
-                    try
-                    {
-                        int excelProcessId = 0;
-                        GetWindowThreadProcessId(new IntPtr(excelApp.Hwnd), out excelProcessId);
-
-                        if (excelProcessId != 0)
-                        {
-                            Process excelProcess = Process.GetProcessById(excelProcessId);
-                            if (excelProcess != null && !excelProcess.HasExited)
-                            {
-                                excelProcess.Kill();
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Error cerrando la instancia de Excel: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
-            }
-        }
-        private void CerrarExcel()
-        {
-            try
-            {
-                // Liberar recursos de Excel
-                if (worksheet != null)
-                {
-                    Marshal.ReleaseComObject(worksheet);
-                    worksheet = null;
-                }
-
-                if (workbook != null)
-                {
-                    workbook.Close(false); // Cierra el workbook sin guardar los cambios
-                    Marshal.ReleaseComObject(workbook);
-                    workbook = null;
-                }
-
-                if (excelApp != null)
-                {
-                    excelApp.Quit(); // Cierra la aplicación de Excel
-                    Marshal.ReleaseComObject(excelApp);
-                    excelApp = null;
-                }
-            }
-            catch (COMException ex)
-            {
-                MessageBox.Show($"Error liberando recursos de Excel: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                // Recolección de basura para liberar objetos COM de Excel
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-
-                // Verifica si aún existe la instancia de Excel y cierra solo esa instancia
-                if (excelApp != null)
-                {
-                    try
-                    {
-                        int excelProcessId = 0;
-                        GetWindowThreadProcessId(new IntPtr(excelApp.Hwnd), out excelProcessId);
-
-                        if (excelProcessId != 0)
-                        {
-                            Process excelProcess = Process.GetProcessById(excelProcessId);
-                            if (excelProcess != null && !excelProcess.HasExited)
-                            {
-                                excelProcess.Kill();
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Error cerrando la instancia de Excel: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
-            }
-        }
-        #endregion
-
-        #region [ BTN GUARDAR/NUEVO ]
+        #region Lógica: Guardar/Nuevo
         private void TxtSuma_KeyPress(object sender, KeyPressEventArgs e)
         {
             // Verificar si el carácter no es un número (dígitos del 0 al 9) ni la tecla de retroceso
@@ -383,116 +277,136 @@ namespace ALPX
         }
         private void BtnGuardar_Click(object sender, EventArgs e)
         {
-            // Obtener el valor del DateTimePicker
+            // Obtener fecha
             DateTime selectedDate = dateTimePicker1.Value;
+
             int year = selectedDate.Year;
             int month = selectedDate.Month;
             int day = selectedDate.Day;
-            string CmbEmisorText = "";
-            string CmbGastoText = "";
-            string CmbConceText = "";
-            string CmbRanchoText = "";
 
-            // Obtener el valor de CmbEmisor
-            if (CmbEmisor.SelectedItem != null)
-            {
-                CmbEmisorText = CmbEmisor.SelectedItem.ToString();
-            }
-            else
-            {
-                CmbEmisorText = CmbEmisor.Text;
-            }
+            // Obtener valores de ComboBox
+            string CmbEmisorText = CmbEmisor.SelectedItem != null
+                ? CmbEmisor.SelectedItem.ToString()
+                : CmbEmisor.Text;
 
-            // Obtener el valor de CmbRancho
-            if (CmbRancho.SelectedItem != null)
-            {
-                CmbRanchoText = CmbRancho.SelectedItem.ToString();
-            }
-            else
-            {
-                CmbRanchoText = CmbRancho.Text;
-            }
+            string CmbRanchoText = CmbRancho.SelectedItem != null
+                ? CmbRancho.SelectedItem.ToString()
+                : CmbRancho.Text;
 
-            // Obtener el valor de CmbGasto
-            if (CmbGasto.SelectedItem != null)
-            {
-                CmbGastoText = CmbGasto.SelectedItem.ToString();
-            }
-            else
-            {
-                CmbGastoText = CmbGasto.Text;
-            }
+            string CmbGastoText = CmbGasto.SelectedItem != null
+                ? CmbGasto.SelectedItem.ToString()
+                : CmbGasto.Text;
 
-            // Obtener el valor de CmbConce
-            if (CmbConce.SelectedItem != null)
-            {
-                CmbConceText = CmbConce.SelectedItem.ToString();
-            }
-            else
-            {
-                CmbConceText = CmbConce.Text;
-            }
+            string CmbConceText = CmbConce.SelectedItem != null
+                ? CmbConce.SelectedItem.ToString()
+                : CmbConce.Text;
 
+            // Validar importe
             decimal? sumaValue = null;
-            try
+
+            if (!string.IsNullOrWhiteSpace(TxtSuma.Text))
             {
-                // Intenta convertir el texto a decimal utilizando la cultura específica
-                if (!string.IsNullOrEmpty(TxtSuma.Text))
+                decimal suma;
+
+                if (!decimal.TryParse(
+                    TxtSuma.Text,
+                    NumberStyles.Number,
+                    new CultureInfo("es-ES"),
+                    out suma))
                 {
-                    sumaValue = Convert.ToDecimal(TxtSuma.Text, new CultureInfo("es-ES"));
+                    MessageBox.Show(
+                        "Por favor, introduce un importe válido.",
+                        "Error de formato",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+
+                    return;
                 }
-            }
-            catch (FormatException ex)
-            {
-                MessageBox.Show("Por favor, introduce un número válido. Error: " + ex.ToString(), "Error de Formato", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Ha ocurrido un error inesperado. Error: " + ex.ToString(), "Error Inesperado", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                sumaValue = suma;
             }
 
-            // Crear e inicializar un array de info sacada de las cajas de texto
-            object[] datos_array = new object[] {
+            // Validar número de documento
+            int? documento = null;
+
+            if (!string.IsNullOrWhiteSpace(TxtDocto.Text))
+            {
+                int numeroDocumento;
+
+                if (!int.TryParse(TxtDocto.Text, out numeroDocumento))
+                {
+                    MessageBox.Show(
+                        "Introduce un número de documento válido.",
+                        "Error de formato",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+
+                    return;
+                }
+
+                documento = numeroDocumento;
+            }
+
+            // Crear arreglo con los datos
+            object[] datos_array = new object[]
+            {
                 year,
                 month,
                 day,
                 CmbEmisorText,
                 sumaValue,
-                !string.IsNullOrEmpty(TxtDocto.Text) ? Convert.ToInt32(TxtDocto.Text) : (int?)null,
+                documento,
                 CmbRanchoText,
                 CmbGastoText,
                 CmbConceText,
                 TxtCombustible.Text
             };
 
-            int valor_vacio = 0;
+            // Comprobar que exista al menos un dato
+            bool hayDatos = false;
 
-            for (int i = 0; i < datos_array.Length; i++)
+            foreach (object dato in datos_array)
             {
-                if (string.IsNullOrEmpty(datos_array[i]?.ToString().Trim()))
+                if (!string.IsNullOrWhiteSpace(dato?.ToString()))
                 {
-                    valor_vacio += 1;
-                    if (valor_vacio == 7)
-                    {
-                        MessageBox.Show("Por favor ingrese algún dato en las celdas", "Cajas vacías", MessageBoxButtons.OK);
-                    }
-                }
-                else
-                {
-                    Excel.Range cell = (Excel.Range)worksheet.Cells[fila, columna]; // Obtener el rango de la celda actual
-
-                    if (columna == 5 && sumaValue.HasValue) // Si es la columna 5 y sumaValue tiene un valor, aplica formato de moneda
-                    {
-                        cell.NumberFormat = "$#,##0.00"; // Formato de moneda
-                    }
-
-                    cell.Value2 = datos_array[i]; // Asignar el valor a la celda
-
-                    columna++; // Incrementar el contador de columna
+                    hayDatos = true;
+                    break;
                 }
             }
 
+            if (!hayDatos)
+            {
+                MessageBox.Show(
+                    "Por favor, ingresa algún dato.",
+                    "Cajas vacías",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            // Insertar registro mediante ExcelManager
+            bool insertado = ExcelManager.InsertarRegistro(
+                fila,
+                1,
+                datos_array
+            );
+
+            if (!insertado)
+            {
+                return;
+            }
+
+            // Actualizar estado del programa
+            hayCambios = true;
+
+            // Limpiar formulario
             LimpiarTodo();
+
+            // Preparar siguiente fila
             fila++;
             columna = 1;
         }
