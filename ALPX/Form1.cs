@@ -89,10 +89,13 @@ namespace ALPX
             CmbConceLoadItems();
 
             // Inicializar Excel
-            ExcelManager.InitializeExcelObjects();
+            ExcelManager.InitializeExcelObjects();            
 
             // ToolTips
-            toolTip1.SetToolTip(BtnGuardar, "Guarda el registro actual en Excel.");
+            toolTip1.SetToolTip(BtnGuardar, "Guarda el registro actual en Excel");
+            toolTip2.SetToolTip(BtnLimpia, "Limpia todos los campos");
+            toolTip3.SetToolTip(BtnVerDatos, "Ver registros guardados");
+            toolTip4.SetToolTip(BtnCargaArchivo, "Carga un Excel para seguir capturando");
         }
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -121,7 +124,15 @@ namespace ALPX
                         return;
                     }
                 }
+
+                if (result == DialogResult.No)
+                {
+                    e.Cancel = true;
+                    return;
+                }
             }
+
+            ChecarCamposVacios();
 
             // Cerrar y liberar Excel
             ExcelManager.ReleaseExcelObjects();
@@ -130,39 +141,41 @@ namespace ALPX
         #region [ COMBOBOX ]
         private void CmbEmisorLoadItems()
         {
+            CmbEmisor.Items.Clear();
             if (File.Exists(FilePathCmbEmisor))
             {
                 var items = File.ReadAllLines(FilePathCmbEmisor);
                 CmbEmisor.Items.AddRange(items);
             }
         }
-
         private void CmbGastoLoadItems()
         {
+            CmbGasto.Items.Clear();
             if (File.Exists(FilePathCmbGasto))
             {
                 var items = File.ReadAllLines(FilePathCmbGasto);
                 CmbGasto.Items.AddRange(items);
             }
         }
-
         private void CmbConceLoadItems()
         {
+            CmbConce.Items.Clear();
             if (File.Exists(FilePathCmbConce))
             {
                 var items = File.ReadAllLines(FilePathCmbConce);
                 CmbConce.Items.AddRange(items);
             }
         }
-
         private void CmbRanchoLoadItems()
         {
+            CmbRancho.Items.Clear();
             if (File.Exists(FilePathCmbRancho))
             {
                 var items = File.ReadAllLines(FilePathCmbRancho);
                 CmbRancho.Items.AddRange(items);
             }
         }
+
         private void BtnMasEmisor_Click(object sender, EventArgs e)
         {
             var newItem = CmbEmisor.Text.Trim();
@@ -416,24 +429,49 @@ namespace ALPX
         }
         #endregion
 
+        #region Lógica: Checar campos vacíos
+        private void ChecarCamposVacios() 
+        {
+            if (CmbEmisor.SelectedIndex != -1)
+                hayCambios = true;
+            if (TxtSuma.Text != "")
+                hayCambios = true;
+            if (TxtDocto.Text != "")
+                hayCambios = true;
+            if (CmbRancho.SelectedIndex != -1)
+                hayCambios = true;
+            if (CmbGasto.SelectedIndex != -1)
+                hayCambios = true;
+            if (CmbConce.SelectedIndex != -1)
+                hayCambios = true;
+            if (TxtCombustible.Text != "")
+                hayCambios = true;
+        }
+        #endregion
+
         #region [ BTN LIMPIAR ]
         private void BtnLimpia_Click(object sender, EventArgs e)
         {
             LimpiarTodo();
         }
+
+        private void LimpiarComboBox(System.Windows.Forms.ComboBox comboBox)
+        {
+            comboBox.SelectedIndex = -1;
+            comboBox.Text = "";
+        }
+
         private void LimpiarTodo()
         {
             dateTimePicker1.Value = DateTime.Now;
-            CmbEmisor.SelectedIndex = -1;
-            CmbEmisor.Text = "";
+
+            LimpiarComboBox(CmbEmisor);
+            LimpiarComboBox(CmbRancho);
+            LimpiarComboBox(CmbGasto);
+            LimpiarComboBox(CmbConce);
+
             TxtSuma.Clear();
             TxtDocto.Clear();
-            CmbRancho.SelectedIndex = -1;
-            CmbRancho.Text = "";
-            CmbGasto.SelectedIndex = -1;
-            CmbGasto.Text = "";
-            CmbConce.SelectedIndex = -1;
-            CmbConce.Text = "";
             TxtCombustible.Clear();
         }
         #endregion
@@ -441,34 +479,36 @@ namespace ALPX
         #region [ BTN VER DATOS ]
         private void BtnVerDatos_Click(object sender, EventArgs e)
         {
-            excelApp.Visible = true;
+            ExcelApp.Visible = true;
         }
         private void BtnCargaArchivo_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
+
             openFileDialog.Filter = "Excel Files|*.xls;*.xlsx;*.xlsm";
             openFileDialog.Title = "Seleccionar archivo de Excel";
 
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-                try
-                {
-                    // Abrir el archivo de Excel
-                    excelApp = new Excel.Application();
-                    workbook = excelApp.Workbooks.Open(openFileDialog.FileName);
-                    worksheet = (Excel.Worksheet)workbook.Sheets[1]; // Primera hoja
+                int siguienteFila;
 
-                    // Encontrar la última fila con datos
-                    Excel.Range lastCell = worksheet.Cells.SpecialCells(Excel.XlCellType.xlCellTypeLastCell, Type.Missing);
-                    fila = lastCell.Row + 1;
-                    columna = 1;
+                bool cargado = ExcelManager.CargarArchivo(
+                    openFileDialog.FileName,
+                    out siguienteFila
+                );
 
-                    MessageBox.Show("Archivo cargado exitosamente.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error al cargar el archivo: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                if (!cargado)
+                    return;
+
+                fila = siguienteFila;
+                columna = 1;
+
+                MessageBox.Show(
+                    "Archivo cargado exitosamente.",
+                    "Información",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
             }
         }
         #endregion
@@ -479,14 +519,13 @@ namespace ALPX
             Form2 form2 = new Form2();
 
             this.Hide();
-
             form2.Show();
 
             form2.FormClosed += (s, args) => this.Close();
         }
         #endregion
 
-        #region / ANIMACIONES /
+        #region UI: Animaciones
         private void Form1_Activated(object sender, EventArgs e)
         {
             // Cuando el Form1 está activo
@@ -587,6 +626,39 @@ namespace ALPX
             BtnMenConce.FlatStyle = FlatStyle.Flat;
             BtnMenConce.FlatAppearance.BorderSize = 0;
             BtnMenConce.BackColor = Color.Transparent;
+        }
+
+        private void BtnGuardar_MouseEnter(object sender, EventArgs e)
+        {
+            BtnGuardar.BackColor = ColorTranslator.FromHtml("#000000");
+        }
+        private void BtnGuardar_MouseLeave(object sender, EventArgs e)
+        {
+            BtnGuardar.BackColor = Color.Transparent;
+        }
+        private void BtnLimpia_MouseEnter(object sender, EventArgs e)
+        {
+            BtnLimpia.BackColor = ColorTranslator.FromHtml("#000000");
+        }
+        private void BtnLimpia_MouseLeave(object sender, EventArgs e)
+        {
+            BtnLimpia.BackColor = Color.Transparent;
+        }
+        private void BtnVerDatos_MouseEnter(object sender, EventArgs e)
+        {
+            BtnVerDatos.BackColor = ColorTranslator.FromHtml("#000000");
+        }
+        private void BtnVerDatos_MouseLeave(object sender, EventArgs e)
+        {
+            BtnVerDatos.BackColor = Color.Transparent;
+        }
+        private void BtnCargaArchivo_MouseEnter(object sender, EventArgs e)
+        {
+            BtnCargaArchivo.BackColor = ColorTranslator.FromHtml("#000000");
+        }
+        private void BtnCargaArchivo_MouseLeave(object sender, EventArgs e)
+        {
+            BtnCargaArchivo.BackColor = Color.Transparent;
         }
         #endregion
 

@@ -14,9 +14,9 @@ namespace ALPX
 {
     public static class ExcelManager
     {
-        public static Excel.Application excelApp;
-        public static Excel.Workbook workbook;
-        public static Excel.Worksheet worksheet;
+        private static Excel.Application excelApp;
+        private static Excel.Workbook workbook;
+        private static Excel.Worksheet worksheet;
 
         public static Excel.Application ExcelApp
         {
@@ -131,6 +131,62 @@ namespace ALPX
                 if (cells != null)
                     Marshal.ReleaseComObject(cells);
             }
+        }
+        #endregion
+
+        #region Lógica: Cargar archivo Excel
+        public static bool CargarArchivo(string filePath, out int siguienteFila)
+        {
+            siguienteFila = 2;
+
+            try
+            {
+                // Liberar la instancia anterior, si existe.
+                ReleaseExcelObjects();
+
+                // Crear una nueva instancia de Excel.
+                excelApp = new Excel.Application();
+                excelApp.Visible = false;
+
+                // Abrir el archivo seleccionado.
+                workbook = excelApp.Workbooks.Open(filePath);
+                worksheet = (Excel.Worksheet)workbook.Sheets[1];
+
+                // Encontrar la última fila con datos.
+                Excel.Range lastCell = worksheet.Cells.SpecialCells(
+                    Excel.XlCellType.xlCellTypeLastCell,
+                    Type.Missing
+                );
+
+                siguienteFila = lastCell.Row + 1;
+
+                Marshal.ReleaseComObject(lastCell);
+                lastCell = null;
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error al cargar el archivo: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+
+                ReleaseExcelObjects();
+                return false;
+            }
+        }
+        #endregion
+
+        #region Lógica: Obtener hoja por nombre
+        public static Excel.Worksheet GetSheet(string nombreHoja)
+        {
+            if (workbook == null)
+                InitializeExcelObjects();
+
+            return (Excel.Worksheet)workbook.Worksheets[nombreHoja];
         }
         #endregion
 

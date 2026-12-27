@@ -29,7 +29,7 @@ namespace ALPX
             Color bg_color = ColorTranslator.FromHtml("#050505");
             this.BackColor = bg_color;
 
-            this.Opacity = 0.85;
+            this.Opacity = 0.95;
         }
 
         private void PreloadPages()

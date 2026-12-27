@@ -66,6 +66,9 @@
             this.BtnForm4 = new System.Windows.Forms.Button();
             this.BtnForm5 = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.toolTip2 = new System.Windows.Forms.ToolTip(this.components);
+            this.toolTip3 = new System.Windows.Forms.ToolTip(this.components);
+            this.toolTip4 = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.BtnGuardar)).BeginInit();
@@ -174,7 +177,7 @@
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.Location = new System.Drawing.Point(-2, 0);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(262, 528);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -185,7 +188,7 @@
             // 
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
             this.pictureBox2.Location = new System.Drawing.Point(266, 0);
-            this.pictureBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(2);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(15, 528);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -196,7 +199,7 @@
             // 
             this.dateTimePicker1.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dateTimePicker1.Location = new System.Drawing.Point(512, 72);
-            this.dateTimePicker1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dateTimePicker1.Margin = new System.Windows.Forms.Padding(2);
             this.dateTimePicker1.Name = "dateTimePicker1";
             this.dateTimePicker1.Size = new System.Drawing.Size(282, 24);
             this.dateTimePicker1.TabIndex = 10;
@@ -206,7 +209,7 @@
             this.CmbEmisor.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CmbEmisor.FormattingEnabled = true;
             this.CmbEmisor.Location = new System.Drawing.Point(512, 123);
-            this.CmbEmisor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.CmbEmisor.Margin = new System.Windows.Forms.Padding(2);
             this.CmbEmisor.Name = "CmbEmisor";
             this.CmbEmisor.Size = new System.Drawing.Size(282, 24);
             this.CmbEmisor.TabIndex = 11;
@@ -217,7 +220,7 @@
             this.BtnMasEmisor.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnMasEmisor.ForeColor = System.Drawing.Color.White;
             this.BtnMasEmisor.Location = new System.Drawing.Point(804, 122);
-            this.BtnMasEmisor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnMasEmisor.Margin = new System.Windows.Forms.Padding(2);
             this.BtnMasEmisor.Name = "BtnMasEmisor";
             this.BtnMasEmisor.Size = new System.Drawing.Size(30, 24);
             this.BtnMasEmisor.TabIndex = 12;
@@ -233,7 +236,7 @@
             this.BtnMenEmisor.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnMenEmisor.ForeColor = System.Drawing.Color.White;
             this.BtnMenEmisor.Location = new System.Drawing.Point(838, 122);
-            this.BtnMenEmisor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnMenEmisor.Margin = new System.Windows.Forms.Padding(2);
             this.BtnMenEmisor.Name = "BtnMenEmisor";
             this.BtnMenEmisor.Size = new System.Drawing.Size(30, 24);
             this.BtnMenEmisor.TabIndex = 13;
@@ -247,7 +250,7 @@
             // 
             this.TxtSuma.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TxtSuma.Location = new System.Drawing.Point(512, 173);
-            this.TxtSuma.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.TxtSuma.Margin = new System.Windows.Forms.Padding(2);
             this.TxtSuma.Name = "TxtSuma";
             this.TxtSuma.Size = new System.Drawing.Size(282, 24);
             this.TxtSuma.TabIndex = 14;
@@ -257,7 +260,7 @@
             // 
             this.TxtDocto.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TxtDocto.Location = new System.Drawing.Point(512, 223);
-            this.TxtDocto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.TxtDocto.Margin = new System.Windows.Forms.Padding(2);
             this.TxtDocto.Name = "TxtDocto";
             this.TxtDocto.Size = new System.Drawing.Size(282, 24);
             this.TxtDocto.TabIndex = 15;
@@ -268,7 +271,7 @@
             this.CmbRancho.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.CmbRancho.FormattingEnabled = true;
             this.CmbRancho.Location = new System.Drawing.Point(512, 274);
-            this.CmbRancho.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.CmbRancho.Margin = new System.Windows.Forms.Padding(2);
             this.CmbRancho.Name = "CmbRancho";
             this.CmbRancho.Size = new System.Drawing.Size(282, 24);
             this.CmbRancho.TabIndex = 16;
@@ -278,7 +281,7 @@
             this.CmbGasto.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.CmbGasto.FormattingEnabled = true;
             this.CmbGasto.Location = new System.Drawing.Point(512, 324);
-            this.CmbGasto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.CmbGasto.Margin = new System.Windows.Forms.Padding(2);
             this.CmbGasto.Name = "CmbGasto";
             this.CmbGasto.Size = new System.Drawing.Size(282, 24);
             this.CmbGasto.TabIndex = 17;
@@ -288,7 +291,7 @@
             this.CmbConce.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.CmbConce.FormattingEnabled = true;
             this.CmbConce.Location = new System.Drawing.Point(512, 375);
-            this.CmbConce.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.CmbConce.Margin = new System.Windows.Forms.Padding(2);
             this.CmbConce.Name = "CmbConce";
             this.CmbConce.Size = new System.Drawing.Size(282, 24);
             this.CmbConce.TabIndex = 18;
@@ -297,7 +300,7 @@
             // 
             this.TxtCombustible.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.TxtCombustible.Location = new System.Drawing.Point(512, 425);
-            this.TxtCombustible.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.TxtCombustible.Margin = new System.Windows.Forms.Padding(2);
             this.TxtCombustible.Name = "TxtCombustible";
             this.TxtCombustible.Size = new System.Drawing.Size(282, 24);
             this.TxtCombustible.TabIndex = 19;
@@ -308,7 +311,7 @@
             this.BtnMasRancho.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.BtnMasRancho.ForeColor = System.Drawing.Color.White;
             this.BtnMasRancho.Location = new System.Drawing.Point(804, 273);
-            this.BtnMasRancho.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnMasRancho.Margin = new System.Windows.Forms.Padding(2);
             this.BtnMasRancho.Name = "BtnMasRancho";
             this.BtnMasRancho.Size = new System.Drawing.Size(30, 24);
             this.BtnMasRancho.TabIndex = 20;
@@ -324,7 +327,7 @@
             this.BtnMenosRancho.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.BtnMenosRancho.ForeColor = System.Drawing.Color.White;
             this.BtnMenosRancho.Location = new System.Drawing.Point(838, 273);
-            this.BtnMenosRancho.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnMenosRancho.Margin = new System.Windows.Forms.Padding(2);
             this.BtnMenosRancho.Name = "BtnMenosRancho";
             this.BtnMenosRancho.Size = new System.Drawing.Size(30, 24);
             this.BtnMenosRancho.TabIndex = 21;
@@ -340,7 +343,7 @@
             this.BtnMasGasto.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.BtnMasGasto.ForeColor = System.Drawing.Color.White;
             this.BtnMasGasto.Location = new System.Drawing.Point(804, 323);
-            this.BtnMasGasto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnMasGasto.Margin = new System.Windows.Forms.Padding(2);
             this.BtnMasGasto.Name = "BtnMasGasto";
             this.BtnMasGasto.Size = new System.Drawing.Size(30, 24);
             this.BtnMasGasto.TabIndex = 22;
@@ -356,7 +359,7 @@
             this.BtnMenGasto.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.BtnMenGasto.ForeColor = System.Drawing.Color.White;
             this.BtnMenGasto.Location = new System.Drawing.Point(838, 323);
-            this.BtnMenGasto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnMenGasto.Margin = new System.Windows.Forms.Padding(2);
             this.BtnMenGasto.Name = "BtnMenGasto";
             this.BtnMenGasto.Size = new System.Drawing.Size(30, 24);
             this.BtnMenGasto.TabIndex = 23;
@@ -372,7 +375,7 @@
             this.BtnMasConce.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.BtnMasConce.ForeColor = System.Drawing.Color.White;
             this.BtnMasConce.Location = new System.Drawing.Point(804, 374);
-            this.BtnMasConce.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnMasConce.Margin = new System.Windows.Forms.Padding(2);
             this.BtnMasConce.Name = "BtnMasConce";
             this.BtnMasConce.Size = new System.Drawing.Size(30, 24);
             this.BtnMasConce.TabIndex = 24;
@@ -388,7 +391,7 @@
             this.BtnMenConce.Font = new System.Drawing.Font("Arial", 10.8F, System.Drawing.FontStyle.Bold);
             this.BtnMenConce.ForeColor = System.Drawing.Color.White;
             this.BtnMenConce.Location = new System.Drawing.Point(838, 374);
-            this.BtnMenConce.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnMenConce.Margin = new System.Windows.Forms.Padding(2);
             this.BtnMenConce.Name = "BtnMenConce";
             this.BtnMenConce.Size = new System.Drawing.Size(30, 24);
             this.BtnMenConce.TabIndex = 25;
@@ -402,49 +405,57 @@
             // 
             this.BtnGuardar.Image = ((System.Drawing.Image)(resources.GetObject("BtnGuardar.Image")));
             this.BtnGuardar.Location = new System.Drawing.Point(375, 479);
-            this.BtnGuardar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnGuardar.Margin = new System.Windows.Forms.Padding(2);
             this.BtnGuardar.Name = "BtnGuardar";
             this.BtnGuardar.Size = new System.Drawing.Size(52, 32);
             this.BtnGuardar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.BtnGuardar.TabIndex = 26;
             this.BtnGuardar.TabStop = false;
             this.BtnGuardar.Click += new System.EventHandler(this.BtnGuardar_Click);
+            this.BtnGuardar.MouseEnter += new System.EventHandler(this.BtnGuardar_MouseEnter);
+            this.BtnGuardar.MouseLeave += new System.EventHandler(this.BtnGuardar_MouseLeave);
             // 
             // BtnLimpia
             // 
             this.BtnLimpia.Image = ((System.Drawing.Image)(resources.GetObject("BtnLimpia.Image")));
             this.BtnLimpia.Location = new System.Drawing.Point(508, 479);
-            this.BtnLimpia.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnLimpia.Margin = new System.Windows.Forms.Padding(2);
             this.BtnLimpia.Name = "BtnLimpia";
             this.BtnLimpia.Size = new System.Drawing.Size(52, 32);
             this.BtnLimpia.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.BtnLimpia.TabIndex = 27;
             this.BtnLimpia.TabStop = false;
             this.BtnLimpia.Click += new System.EventHandler(this.BtnLimpia_Click);
+            this.BtnLimpia.MouseEnter += new System.EventHandler(this.BtnLimpia_MouseEnter);
+            this.BtnLimpia.MouseLeave += new System.EventHandler(this.BtnLimpia_MouseLeave);
             // 
             // BtnVerDatos
             // 
             this.BtnVerDatos.Image = ((System.Drawing.Image)(resources.GetObject("BtnVerDatos.Image")));
             this.BtnVerDatos.Location = new System.Drawing.Point(640, 479);
-            this.BtnVerDatos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnVerDatos.Margin = new System.Windows.Forms.Padding(2);
             this.BtnVerDatos.Name = "BtnVerDatos";
             this.BtnVerDatos.Size = new System.Drawing.Size(52, 32);
             this.BtnVerDatos.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.BtnVerDatos.TabIndex = 28;
             this.BtnVerDatos.TabStop = false;
             this.BtnVerDatos.Click += new System.EventHandler(this.BtnVerDatos_Click);
+            this.BtnVerDatos.MouseEnter += new System.EventHandler(this.BtnVerDatos_MouseEnter);
+            this.BtnVerDatos.MouseLeave += new System.EventHandler(this.BtnVerDatos_MouseLeave);
             // 
             // BtnCargaArchivo
             // 
             this.BtnCargaArchivo.Image = ((System.Drawing.Image)(resources.GetObject("BtnCargaArchivo.Image")));
             this.BtnCargaArchivo.Location = new System.Drawing.Point(773, 479);
-            this.BtnCargaArchivo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnCargaArchivo.Margin = new System.Windows.Forms.Padding(2);
             this.BtnCargaArchivo.Name = "BtnCargaArchivo";
             this.BtnCargaArchivo.Size = new System.Drawing.Size(52, 32);
             this.BtnCargaArchivo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.BtnCargaArchivo.TabIndex = 29;
             this.BtnCargaArchivo.TabStop = false;
             this.BtnCargaArchivo.Click += new System.EventHandler(this.BtnCargaArchivo_Click);
+            this.BtnCargaArchivo.MouseEnter += new System.EventHandler(this.BtnCargaArchivo_MouseEnter);
+            this.BtnCargaArchivo.MouseLeave += new System.EventHandler(this.BtnCargaArchivo_MouseLeave);
             // 
             // BtnForm1
             // 
@@ -453,7 +464,7 @@
             this.BtnForm1.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnForm1.ForeColor = System.Drawing.Color.White;
             this.BtnForm1.Location = new System.Drawing.Point(414, 6);
-            this.BtnForm1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnForm1.Margin = new System.Windows.Forms.Padding(2);
             this.BtnForm1.Name = "BtnForm1";
             this.BtnForm1.Size = new System.Drawing.Size(56, 24);
             this.BtnForm1.TabIndex = 30;
@@ -466,7 +477,7 @@
             this.BtnForm2.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnForm2.ForeColor = System.Drawing.Color.White;
             this.BtnForm2.Location = new System.Drawing.Point(475, 6);
-            this.BtnForm2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnForm2.Margin = new System.Windows.Forms.Padding(2);
             this.BtnForm2.Name = "BtnForm2";
             this.BtnForm2.Size = new System.Drawing.Size(172, 24);
             this.BtnForm2.TabIndex = 31;
@@ -480,7 +491,7 @@
             this.BtnForm3.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnForm3.ForeColor = System.Drawing.Color.White;
             this.BtnForm3.Location = new System.Drawing.Point(652, 6);
-            this.BtnForm3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnForm3.Margin = new System.Windows.Forms.Padding(2);
             this.BtnForm3.Name = "BtnForm3";
             this.BtnForm3.Size = new System.Drawing.Size(90, 24);
             this.BtnForm3.TabIndex = 32;
@@ -493,7 +504,7 @@
             this.BtnForm4.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnForm4.ForeColor = System.Drawing.Color.White;
             this.BtnForm4.Location = new System.Drawing.Point(746, 6);
-            this.BtnForm4.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnForm4.Margin = new System.Windows.Forms.Padding(2);
             this.BtnForm4.Name = "BtnForm4";
             this.BtnForm4.Size = new System.Drawing.Size(56, 24);
             this.BtnForm4.TabIndex = 33;
@@ -506,7 +517,7 @@
             this.BtnForm5.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnForm5.ForeColor = System.Drawing.Color.White;
             this.BtnForm5.Location = new System.Drawing.Point(807, 6);
-            this.BtnForm5.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnForm5.Margin = new System.Windows.Forms.Padding(2);
             this.BtnForm5.Name = "BtnForm5";
             this.BtnForm5.Size = new System.Drawing.Size(60, 24);
             this.BtnForm5.TabIndex = 34;
@@ -555,7 +566,7 @@
             this.Controls.Add(this.LFecha);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Form1";
@@ -612,5 +623,8 @@
         private System.Windows.Forms.Button BtnForm4;
         private System.Windows.Forms.Button BtnForm5;
         private System.Windows.Forms.ToolTip toolTip1;
+        private System.Windows.Forms.ToolTip toolTip2;
+        private System.Windows.Forms.ToolTip toolTip3;
+        private System.Windows.Forms.ToolTip toolTip4;
     }
 }
