@@ -69,12 +69,14 @@
             this.toolTip2 = new System.Windows.Forms.ToolTip(this.components);
             this.toolTip3 = new System.Windows.Forms.ToolTip(this.components);
             this.toolTip4 = new System.Windows.Forms.ToolTip(this.components);
+            this.BtnOcultarDatos = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.BtnGuardar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.BtnLimpia)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.BtnVerDatos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.BtnCargaArchivo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.BtnOcultarDatos)).BeginInit();
             this.SuspendLayout();
             // 
             // LFecha
@@ -524,6 +526,18 @@
             this.BtnForm5.Text = "General";
             this.BtnForm5.UseVisualStyleBackColor = true;
             // 
+            // BtnOcultarDatos
+            // 
+            this.BtnOcultarDatos.Image = ((System.Drawing.Image)(resources.GetObject("BtnOcultarDatos.Image")));
+            this.BtnOcultarDatos.Location = new System.Drawing.Point(640, 479);
+            this.BtnOcultarDatos.Name = "BtnOcultarDatos";
+            this.BtnOcultarDatos.Size = new System.Drawing.Size(52, 32);
+            this.BtnOcultarDatos.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.BtnOcultarDatos.TabIndex = 36;
+            this.BtnOcultarDatos.TabStop = false;
+            this.BtnOcultarDatos.Visible = false;
+            this.BtnOcultarDatos.Click += new System.EventHandler(this.BtnOcultarDatos_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -564,6 +578,7 @@
             this.Controls.Add(this.LSuma);
             this.Controls.Add(this.LNombreEmisor);
             this.Controls.Add(this.LFecha);
+            this.Controls.Add(this.BtnOcultarDatos);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(2);
@@ -580,6 +595,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.BtnLimpia)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.BtnVerDatos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.BtnCargaArchivo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.BtnOcultarDatos)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -626,5 +642,6 @@
         private System.Windows.Forms.ToolTip toolTip2;
         private System.Windows.Forms.ToolTip toolTip3;
         private System.Windows.Forms.ToolTip toolTip4;
+        private System.Windows.Forms.PictureBox BtnOcultarDatos;
     }
 }

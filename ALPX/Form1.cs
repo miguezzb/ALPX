@@ -21,6 +21,9 @@ namespace ALPX
 {
     public partial class Form1 : Form
     {
+        private Form2 form2;
+        private const string NombreHoja = "Hoja1";
+
         [DllImport("user32.dll")]
 
         private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out int lpdwProcessId);
@@ -407,6 +410,7 @@ namespace ALPX
 
             // Insertar registro mediante ExcelManager
             bool insertado = ExcelManager.InsertarRegistro(
+                NombreHoja,
                 fila,
                 1,
                 datos_array
@@ -479,7 +483,9 @@ namespace ALPX
         #region [ BTN VER DATOS ]
         private void BtnVerDatos_Click(object sender, EventArgs e)
         {
-            ExcelApp.Visible = true;
+            ExcelManager.ExcelApp.Visible = true;
+            BtnVerDatos.Visible = false;
+            BtnOcultarDatos.Visible = true;
         }
         private void BtnCargaArchivo_Click(object sender, EventArgs e)
         {
@@ -516,12 +522,19 @@ namespace ALPX
         #region [ BTN'S NAVEGACIÓN ]
         private void BtnForm2_Click(object sender, EventArgs e)
         {
-            Form2 form2 = new Form2();
+            if (form2 == null || form2.IsDisposed)
+            {
+                form2 = new Form2(this);
+            }
 
-            this.Hide();
             form2.Show();
-
-            form2.FormClosed += (s, args) => this.Close();
+            this.Hide();
+        }
+        private void BtnOcultarDatos_Click(object sender, EventArgs e)
+        {
+            ExcelManager.ExcelApp.Visible = false;
+            BtnOcultarDatos.Visible = false;
+            BtnVerDatos.Visible = true;
         }
         #endregion
 

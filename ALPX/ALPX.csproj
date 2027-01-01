@@ -142,6 +142,7 @@
     <Content Include="Resources\2.png" />
     <Content Include="Resources\clean.png" />
     <Content Include="Resources\file-upload.png" />
+    <Content Include="Resources\hide.png" />
     <Content Include="Resources\line.png" />
     <Content Include="Resources\line2.png" />
     <Content Include="Resources\logoALPX.ico" />

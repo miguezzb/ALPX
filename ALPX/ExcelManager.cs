@@ -49,6 +49,7 @@ namespace ALPX
             }
         }
 
+
         public static void InitializeExcelObjects()
         {
             if (excelApp != null && workbook != null && worksheet != null)
@@ -58,8 +59,66 @@ namespace ALPX
             excelApp.Visible = false;
 
             workbook = excelApp.Workbooks.Add(Type.Missing);
-            worksheet = (Excel.Worksheet)workbook.Sheets[1];
 
+            // Crear las 7 hojas necesarias
+            while (workbook.Worksheets.Count < 7)
+            {
+                Excel.Worksheet ultimaHoja = null;
+                Excel.Worksheet nuevaHoja = null;
+
+                try
+                {
+                    ultimaHoja = (Excel.Worksheet)workbook.Worksheets[
+                        workbook.Worksheets.Count];
+
+                    nuevaHoja = (Excel.Worksheet)workbook.Worksheets.Add(
+                        Type.Missing,
+                        ultimaHoja,
+                        Type.Missing,
+                        Type.Missing
+                    );
+                }
+                finally
+                {
+                    if (nuevaHoja != null)
+                        Marshal.ReleaseComObject(nuevaHoja);
+
+                    if (ultimaHoja != null)
+                        Marshal.ReleaseComObject(ultimaHoja);
+                }
+            }
+
+            // Nombrar las 7 hojas
+            string[] nombresHojas = {
+                "Hoja1",
+                "Hoja2",
+                "Hoja3",
+                "Hoja4",
+                "Hoja5",
+                "Hoja6",
+                "Hoja7"
+            };
+
+            for (int i = 0; i < nombresHojas.Length; i++)
+            {
+                Excel.Worksheet hoja = null;
+
+                try
+                {
+                    hoja = (Excel.Worksheet)workbook.Worksheets[i + 1];
+                    hoja.Name = nombresHojas[i];
+                }
+                finally
+                {
+                    if (hoja != null)
+                        Marshal.ReleaseComObject(hoja);
+                }
+            }
+
+            // Mantener la primera hoja como hoja principal
+            worksheet = (Excel.Worksheet)workbook.Worksheets["Hoja1"];
+
+            // Encabezados de Hoja1
             worksheet.Cells[1, 1] = "AÑO";
             worksheet.Cells[1, 2] = "MES";
             worksheet.Cells[1, 3] = "DÍA";
@@ -72,24 +131,46 @@ namespace ALPX
             worksheet.Cells[1, 10] = "COMBUSTIBLE";
         }
 
-        #region Lógico: Insertar registros Excel
-        public static bool InsertarRegistro(int fila, int columna, object[] datos)
+
+        #region Lógica: Obtener hoja por nombre
+        public static Excel.Worksheet GetSheet(string nombreHoja)
         {
-            Excel.Range cell = null;
-            Excel.Range cells = null;
+            if (workbook == null)
+                InitializeExcelObjects();
 
             try
             {
-                if (worksheet == null)
-                {
-                    MessageBox.Show("No hay una hoja de Excel seleccionada.",
-                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return (Excel.Worksheet)workbook.Worksheets[nombreHoja];
+            }
+            catch (COMException)
+            {
+                MessageBox.Show(
+                    "No se encontró la hoja: " + nombreHoja,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
 
+                return null;
+            }
+        }
+        #endregion
+
+        #region Lógico: Insertar registros Excel
+        public static bool InsertarRegistro(string nombreHoja, int fila, int columna, object[] datos)
+        {
+            Excel.Worksheet hoja = null;
+            Excel.Range cells = null;
+            Excel.Range cell = null;
+
+            try
+            {
+                hoja = GetSheet(nombreHoja);
+
+                if (hoja == null)
                     return false;
-                }
 
-                // Obtener la colección de celdas
-                cells = worksheet.Cells as Excel.Range;
+                cells = hoja.Cells as Excel.Range;
 
                 for (int i = 0; i < datos.Length; i++)
                 {
@@ -97,13 +178,9 @@ namespace ALPX
 
                     cell = cells[fila, columnaActual] as Excel.Range;
 
-                    // Aplicar formato de moneda a la columna 5
                     if (columnaActual == 5 && datos[i] != null)
-                    {
                         cell.NumberFormat = "$#,##0.00";
-                    }
 
-                    // Escribir el dato en su columna correspondiente
                     cell.Value2 = datos[i];
 
                     Marshal.ReleaseComObject(cell);
@@ -130,6 +207,9 @@ namespace ALPX
 
                 if (cells != null)
                     Marshal.ReleaseComObject(cells);
+
+                if (hoja != null)
+                    Marshal.ReleaseComObject(hoja);
             }
         }
         #endregion
@@ -177,16 +257,6 @@ namespace ALPX
                 ReleaseExcelObjects();
                 return false;
             }
-        }
-        #endregion
-
-        #region Lógica: Obtener hoja por nombre
-        public static Excel.Worksheet GetSheet(string nombreHoja)
-        {
-            if (workbook == null)
-                InitializeExcelObjects();
-
-            return (Excel.Worksheet)workbook.Worksheets[nombreHoja];
         }
         #endregion
 

@@ -29,25 +29,15 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form2));
-            this.panelContainer = new System.Windows.Forms.Panel();
             this.SuspendLayout();
-            // 
-            // panelContainer
-            // 
-            this.panelContainer.Location = new System.Drawing.Point(187, 133);
-            this.panelContainer.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.panelContainer.Name = "panelContainer";
-            this.panelContainer.Size = new System.Drawing.Size(571, 287);
-            this.panelContainer.TabIndex = 7;
             // 
             // Form2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(886, 531);
-            this.Controls.Add(this.panelContainer);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Form2";
@@ -59,6 +49,5 @@
         }
 
         #endregion
-        private System.Windows.Forms.Panel panelContainer;
     }
 }
